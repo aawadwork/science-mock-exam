@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 8 Science Mock Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, simple, encouraging — for weak grade 8 readers
+   IDEA: a science lab bench; every question is one experiment card
+   PICTURE: "Flasky", a beaker mascot who reacts to each answer
+   COLOUR and TYPE: electric blue bench, sunny yellow, coral; Baloo 2 + Nunito, Tajawal for Arabic hints
+   LAYOUT: one centred card column, big tap targets, progress tube at top */
+:root{color-scheme:light dark;--bg:light-dark(#eef3ff,#0d1430);--card:light-dark(#fff,#16204a);--ink:light-dark(#121a33,#eef2ff);--soft:light-dark(#5a6488,#aab4dd);--blue:#1f5eff;--yel:#ffd23f;--cor:#ff5a4e;--ok:#14a85a;--line:light-dark(#d9e1f7,#2a3768)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.ar{font-family:Tajawal,sans-serif;direction:rtl}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 64px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto 0 0;height:40px;background:var(--bg);border-radius:40px 40px 0 0}
+.brand{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand small{opacity:.85;font-weight:700}
+.bubbles span{position:absolute;border-radius:50%;background:#ffffff22;animation:up 9s linear infinite}
+@keyframes up{from{transform:translateY(60px)}to{transform:translateY(-160px)}}
+</style>
+<header class="top">
+  <div class="bubbles" aria-hidden="true"><span style="width:18px;height:18px;left:8%;bottom:0"></span><span style="width:30px;height:30px;left:82%;bottom:-10px;animation-delay:-4s"></span><span style="width:12px;height:12px;left:60%;bottom:0;animation-delay:-2s"></span></div>
+  <div class="brand"><strong style="font-size:18px">Al Nebras School · 2026/2027</strong><small>Grade 8 General · Term 1 · Mr. Abdallah Awad</small></div>
+</header>
+
+<style>
+main{max-width:760px;margin:-40px auto 0;padding:0 max(4vw,14px) 40px;position:relative}
+.card{background:var(--card);border-radius:26px;padding:clamp(20px,4vw,34px);box-shadow:0 10px 30px #1f5eff1f;border:2px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,50px);color:var(--blue)}
+.hero p{margin:8px 0 0;color:var(--soft)}
+.tag{display:inline-block;background:var(--yel);color:#121a33;font-weight:800;border-radius:99px;padding:4px 14px;margin:12px 0 4px;font-size:15px}
+.form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:20px}
+label{font-weight:800;font-size:15px;display:block;margin-bottom:4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{margin-top:18px;width:100%;min-height:56px;border:0;border-radius:18px;background:var(--cor);color:#fff;font-weight:800;font-size:20px;box-shadow:0 5px 0 #c63b31;transition:transform .1s}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #c63b31}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;color:var(--soft);font-size:15px}
+.facts b{color:var(--ink)}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero svg{order:-1;width:130px;margin:auto}.form{grid-template-columns:1fr}}
+</style>
+<main>
+<section id="start" class="card">
+  <div class="hero">
+    <div>
+      <span class="tag">✧ Explore · Discover · Achieve ✧</span>
+      <h1>Science Mock Exam</h1>
+      <p>20 questions to get ready for the End of Term 1 exam: motion, forces, energy and rock layers.</p>
+    </div>
+    <svg viewBox="0 0 170 190" id="flaskBig" aria-label="Flasky the beaker"></svg>
+  </div>
+  <form class="form" id="f">
+    <div><label for="nm">Your name</label><input id="nm" autocomplete="off" required placeholder="Type your name"></div>
+    <div><label for="sec">Class</label><select id="sec"><option>8A</option><option>8B</option><option>8C</option><option>8D</option></select></div>
+  </form>
+  <button class="go" id="goBtn" type="submit" form="f">Start the exam 🚀</button>
+  <div class="facts"><span><b>20</b> questions</span><span>· <b>1</b> point each</span><span>· answer and see the reason at once</span></div>
+  <p class="note">Practice, learn, and try again · Results stay in this browser session</p>
+</section>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.tube{flex:1;height:18px;border-radius:99px;background:var(--line);overflow:hidden;border:2px solid var(--line)}
+.tube i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yel),var(--cor));border-radius:99px;transition:width .4s}
+.cnt{font-weight:800;white-space:nowrap}
+.pts{font-weight:800;background:var(--yel);color:#121a33;border-radius:99px;padding:2px 12px;white-space:nowrap}
+.topic{font-size:14px;font-weight:800;color:var(--blue);margin-bottom:6px}
+.q h2{font-size:clamp(22px,4vw,28px)}
+.q .ar{color:var(--soft);margin:6px 0 0;font-size:16px}
+.fig2{margin:14px 0 4px;background:var(--bg);border-radius:18px;padding:10px;border:2px dashed var(--line)}
+.fig2 svg{display:block;width:100%;max-height:250px}
+.fig2 text{fill:var(--ink);font:700 13px Nunito,sans-serif}
+.fig2 table{width:100%;border-collapse:collapse;font-size:15px}
+.fig2 th,.fig2 td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+.fig2 td.n{text-align:right;white-space:nowrap}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;transition:transform .1s,border-color .2s}
+.opt:hover:not(:disabled){border-color:var(--blue);transform:translateX(3px)}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-family:"Baloo 2"}
+.opt.right{border-color:var(--ok);background:light-dark(#e6f8ee,#123b2a)}.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--cor);background:light-dark(#ffecea,#45201f)}.opt.wrong b{background:var(--cor);color:#fff}
+.opt:disabled{cursor:default}
+.fb{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;margin-top:16px;padding:14px;border-radius:18px;background:var(--bg)}
+.fb h3{font-size:22px}.fb p{margin:4px 0 0}
+.next{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-weight:800;font-size:18px}
+</style>
+<section id="quiz" class="card hide">
+  <div class="bar"><span class="cnt" id="cnt">1 / 20</span><div class="tube"><i id="prog"></i></div><span class="pts" id="pts">⭐ 0</span></div>
+  <div class="q">
+    <div class="topic" id="topic"></div>
+    <h2 id="qt"></h2>
+    <div class="fig2 hide" id="fig"></div>
+  </div>
+  <div class="opts" id="opts"></div>
+  <div class="fb hide" id="fb"><svg viewBox="0 0 170 190" id="flaskSm"></svg><div><h3 id="fbt"></h3><p id="fbx"></p></div></div>
+  <button class="next hide" id="next">Next question →</button>
+</section>
+
+<style>
+.res{text-align:center}
+.res svg{width:150px;margin:0 auto}
+.big{font:800 clamp(56px,12vw,84px)/1 "Baloo 2";color:var(--blue);margin:6px 0}
+.stars{font-size:30px;letter-spacing:4px}
+.rv{text-align:left;margin-top:20px}
+.rv h3{font-size:22px;margin-bottom:8px}
+.rv li{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--bg);list-style:none}
+.rv ul{padding:0;margin:0}
+.rv small{color:var(--ok);font-weight:800}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ghost{margin-top:18px;min-height:56px;border-radius:18px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:800;font-size:18px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.fb{grid-template-columns:64px minmax(0,1fr)}}
+</style>
+<section id="result" class="card res hide">
+  <svg viewBox="0 0 170 190" id="flaskRes"></svg>
+  <h2 id="rName" style="font-size:30px"></h2>
+  <div class="big" id="rScore"></div>
+  <div class="stars" id="rStars"></div>
+  <p id="rMsg" style="font-weight:700"></p>
+  <p class="note" id="best"></p>
+  <div class="row"><button class="go" id="again">Try again 🔁</button><button class="ghost" id="home">New student</button></div>
+  <div class="rv" id="rv"></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Flasky the beaker: mood = happy | sad | wave */
+const flask=mood=>{
+  const mouth=mood==='sad'?'<path d="M68 128q17-12 34 0" stroke="#121a33" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    :'<path d="M66 120q19 18 38 0" stroke="#121a33" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  const liquid=mood==='sad'?'#ff5a4e':'#ffd23f';
+  const arm=mood==='wave'?'<path d="M138 120q22-20 18-48" stroke="#1f5eff" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="156" cy="68" r="9" fill="#1f5eff"/>':'<path d="M138 125q16 6 22 22" stroke="#1f5eff" stroke-width="9" fill="none" stroke-linecap="round"/>';
+  return `<ellipse cx="85" cy="182" rx="56" ry="7" fill="#1f5eff" opacity=".15"/>
+  <path d="M62 20h46v42l34 92q6 22-18 22H46q-24 0-18-22l34-92z" fill="#fff" stroke="#1f5eff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M40 120h90l12 34q6 22-18 22H46q-24 0-18-22z" fill="${liquid}"/>
+  <circle cx="70" cy="142" r="5" fill="#fff" opacity=".7"/><circle cx="100" cy="155" r="7" fill="#fff" opacity=".6"/>
+  <rect x="54" y="12" width="62" height="14" rx="7" fill="#1f5eff"/>
+  <path d="M32 125q-16 6-22 22" stroke="#1f5eff" stroke-width="9" fill="none" stroke-linecap="round"/>${arm}
+  <circle cx="70" cy="96" r="8" fill="#121a33"/><circle cx="100" cy="96" r="8" fill="#121a33"/>
+  <circle cx="73" cy="93" r="3" fill="#fff"/><circle cx="103" cy="93" r="3" fill="#fff"/>${mouth}
+  <path d="M66 36v18" stroke="#1f5eff" stroke-width="4" stroke-linecap="round" opacity=".35"/>`;
+};
+
+/* figures */
+const graph=()=>`<svg viewBox="0 0 360 230"><g stroke="currentColor" stroke-width="2" style="color:var(--soft)">
+<line x1="50" y1="190" x2="340" y2="190"/><line x1="50" y1="190" x2="50" y2="20"/></g>
+${[0,10,20,30,40,50].map(t=>`<text x="${50+t*5.6}" y="208" text-anchor="middle">${t}</text>`).join('')}
+${[0,50,100,150].map(d=>`<text x="42" y="${194-d}" text-anchor="end">${d}</text>`).join('')}
+<text x="195" y="226" text-anchor="middle">Time (s)</text><text x="14" y="105" transform="rotate(-90 14 105)" text-anchor="middle">Distance (m)</text>
+<polyline points="50,190 162,90 274,90 330,40" fill="none" stroke="#1f5eff" stroke-width="5" stroke-linejoin="round"/>
+<rect x="162" y="78" width="112" height="24" rx="8" fill="#ffd23f" opacity=".35"/></svg>`;
+const arrows=(a,b)=>{const ar=(x1,x2,y,c,lab)=>{const d=x2>x1?1:-1;return `<line x1="${x1}" y1="${y}" x2="${x2-d*14}" y2="${y}" stroke="${c}" stroke-width="10"/><polygon points="${x2},${y} ${x2-d*18},${y-14} ${x2-d*18},${y+14}" fill="${c}"/><text x="${(x1+x2)/2}" y="${y-18}" text-anchor="middle">${lab}</text>`};
+  return `<svg viewBox="0 0 360 150"><rect x="150" y="55" width="60" height="60" rx="10" fill="#ffd23f" stroke="#121a33" stroke-width="2"/><text x="180" y="90" text-anchor="middle">box</text>${a}${b}</svg>`};
+const stairs=()=>`<svg viewBox="0 0 360 220"><path d="M20 200h320v-36H260v-40H180v-40H100v-40H60v156z" fill="var(--line)"/>
+${[['L',80,30],['M',140,70],['N',220,110],['O',300,150]].map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="14" fill="#ff5a4e"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#fff">${n}</text>`).join('')}
+<text x="300" y="214" text-anchor="middle">ground</text></svg>`;
+const layers=(dike)=>{const cols=['#e9b872','#c98b4a','#a3c4e0','#d9d2c3'],names=dike?['L','K','J']:['D','C','B','A'];
+  const n=names.length,h=160/n;let s='';names.forEach((nm,i)=>{s+=`<rect x="40" y="${20+i*h}" width="280" height="${h}" fill="${cols[i]}" stroke="#121a33" stroke-width="1.5"/><text x="60" y="${20+i*h+h/2+5}" style="fill:#121a33">${nm}</text>`});
+  if(dike)s+=`<path d="M200 73L230 73L250 180L220 180z" fill="#7a4fbf" stroke="#121a33" stroke-width="1.5"/><text x="232" y="150" style="fill:#fff">M</text>`;
+  return `<svg viewBox="0 0 360 200">${s}</svg>`};
+const keTable=`<table><tr><th>Vehicle</th><th>Mass</th><th>Speed</th></tr>
+<tr><td>P · parked car</td><td class="n">1500 kg</td><td class="n">0 km/h</td></tr>
+<tr><td>Q · truck</td><td class="n">2500 kg</td><td class="n">60 km/h</td></tr>
+<tr><td>R · small car</td><td class="n">1200 kg</td><td class="n">60 km/h</td></tr>
+<tr><td>S · parked bike</td><td class="n">15 kg</td><td class="n">0 km/h</td></tr></table>`;
+
+/* questions: first option is correct; options are shuffled when shown */
+const Q=[
+{t:'Position',q:'What is a reference point?',a:'ما هي النقطة المرجعية؟',o:['A starting point used to describe where an object is','The fastest point of a trip','The total distance an object travels','A force that pulls objects'],x:'A reference point is the starting point you choose to describe position.',xa:'النقطة المرجعية هي نقطة البداية لوصف موقع الجسم.'},
+{t:'Position',q:'Which one is NOT a good reference point?',a:'أيّها لا يصلح أن يكون نقطة مرجعية؟',o:['A flying bird','A tall tree','The school building','A road sign'],x:'The bird moves, so it is not a fixed point.',xa:'الطائر يتحرك، لذلك ليس نقطة ثابتة.'},
+{t:'Speed',q:'A car travels 100 m in 20 s. What is its speed?',a:'سيارة قطعت ١٠٠ م في ٢٠ ث. ما سرعتها؟',o:['5 m/s','2000 m/s','0.2 m/s','120 m/s'],x:'Speed = distance ÷ time = 100 ÷ 20 = 5 m/s.',xa:'السرعة = المسافة ÷ الزمن'},
+{t:'Speed graphs',q:'Look at the graph. What is the object doing from 20 s to 40 s?',a:'ماذا يفعل الجسم بين ٢٠ و ٤٠ ثانية؟',f:graph,o:['It is stopped (speed = 0)','It is speeding up','It is moving at its fastest speed','It is moving backwards'],x:'A flat line means the distance does not change, so the object is not moving.',xa:'الخط الأفقي يعني أن الجسم متوقف.'},
+{t:'Acceleration',q:'A net force of 8400 N acts on a car of mass 2100 kg. What is its acceleration?',a:'ما تسارع السيارة؟ (التسارع = القوة ÷ الكتلة)',o:['4 m/s²','10 500 m/s²','0.25 m/s²','6300 m/s²'],x:'a = F ÷ m = 8400 ÷ 2100 = 4 m/s².',xa:'التسارع = القوة المحصلة ÷ الكتلة'},
+{t:'Acceleration',q:'The acceleration of an object depends on…',a:'يعتمد تسارع الجسم على…',o:['net force and mass','color and shape','time of day','temperature only'],x:'a = net force ÷ mass. More force → more acceleration. More mass → less acceleration.',xa:'القوة المحصلة والكتلة'},
+{t:'Forces',q:'Which force slows down a ball rolling on grass?',a:'ما القوة التي تُبطئ كرة تتدحرج على العشب؟',o:['Friction','Magnetism','Elastic force','Lift'],x:'Friction acts between two surfaces and opposes motion.',xa:'الاحتكاك يعاكس الحركة.'},
+{t:'Forces',q:'Oil is put between moving parts of a bike chain. Why?',a:'لماذا نضع الزيت في سلسلة الدراجة؟',o:['To reduce friction','To increase friction','To add weight','To make it heavier'],x:'Lubricants like oil reduce friction, so the parts slide easily.',xa:'الزيت يقلل الاحتكاك.'},
+{t:'Net force',q:'Two forces push the box to the LEFT: 75 N and 20 N. What is the net force?',a:'قوتان في نفس الاتجاه: ما القوة المحصلة؟',f:()=>arrows(`${''}`,'')
+  .replace('</svg>',`<line x1="330" y1="70" x2="232" y2="70" stroke="#1f5eff" stroke-width="10"/><polygon points="214,70 232,56 232,84" fill="#1f5eff"/><text x="280" y="55" text-anchor="middle">75 N</text><line x1="330" y1="105" x2="232" y2="105" stroke="#ff5a4e" stroke-width="10"/><polygon points="214,105 232,91 232,119" fill="#ff5a4e"/><text x="280" y="135" text-anchor="middle">20 N</text></svg>`),o:['95 N to the left','55 N to the left','95 N to the right','0 N'],x:'Same direction → ADD: 75 + 20 = 95 N to the left.',xa:'نفس الاتجاه ← نجمع'},
+{t:'Net force',q:'50 N pushes the box to the RIGHT and 20 N pushes to the LEFT. What is the net force?',a:'قوتان متعاكستان: ما القوة المحصلة؟',f:()=>arrows('','').replace('</svg>',`<line x1="40" y1="85" x2="132" y2="85" stroke="#1f5eff" stroke-width="10"/><polygon points="148,85 130,71 130,99" fill="#1f5eff"/><text x="90" y="68" text-anchor="middle">50 N</text><line x1="320" y1="85" x2="228" y2="85" stroke="#ff5a4e" stroke-width="10"/><polygon points="212,85 230,71 230,99" fill="#ff5a4e"/><text x="270" y="68" text-anchor="middle">20 N</text></svg>`),o:['30 N to the right','70 N to the right','30 N to the left','70 N to the left'],x:'Opposite directions → SUBTRACT: 50 − 20 = 30 N, toward the bigger force (right).',xa:'اتجاهان متعاكسان ← نطرح'},
+{t:"Newton's 3rd law",q:'A student pushes a wall with 30 N. What force does the wall push back with?',a:'طالب يدفع جداراً بقوة ٣٠ نيوتن. بكم يدفعه الجدار؟',o:['30 N, opposite direction','0 N','60 N, same direction','15 N, opposite direction'],x:'Forces come in pairs: equal in size, opposite in direction.',xa:'لكل فعل رد فعل مساوٍ له في المقدار ومعاكس في الاتجاه.'},
+{t:"Newton's 3rd law",q:'Why do action–reaction force pairs NOT cancel each other?',a:'لماذا لا تلغي قوى الفعل ورد الفعل بعضها؟',o:['They act on different objects','They are not equal','They act in the same direction','One of them is always zero'],x:'Each force acts on a different object, so they do not cancel.',xa:'لأنها تؤثر في جسمين مختلفين.'},
+{t:'Gravity',q:'Two objects move FARTHER apart. The gravitational force between them…',a:'عندما تزداد المسافة بين جسمين، قوة الجاذبية…',o:['decreases','increases','stays the same','becomes negative'],x:'More distance → less gravitational force. More mass → more force.',xa:'تقل الجاذبية كلما زادت المسافة.'},
+{t:'Mass and weight',q:'An astronaut goes from Earth to the Moon. What happens to her MASS?',a:'رائدة فضاء انتقلت إلى القمر. ماذا يحدث لكتلتها؟',o:['It stays the same','It decreases','It increases','It becomes zero'],x:'Mass (amount of matter) is the same everywhere. Only weight changes.',xa:'الكتلة لا تتغير، الوزن فقط يتغير.'},
+{t:'Mass and weight',q:'A boy has a mass of 50 kg. What is his weight on Earth? (g = 9.8 N/kg)',a:'ما وزن ولد كتلته ٥٠ كجم؟ (الوزن = الكتلة × ٩٫٨)',o:['490 N','50 N','5.1 N','59.8 N'],x:'Weight = m × g = 50 × 9.8 = 490 N.',xa:'الوزن = الكتلة × تسارع الجاذبية'},
+{t:'Kinetic energy',q:'Which vehicle has the MOST kinetic energy?',a:'أي مركبة لديها أكبر طاقة حركية؟',f:()=>keTable,o:['Q · truck','P · parked car','R · small car','S · parked bike'],x:'Q is moving and has the largest mass. More mass + more speed → more kinetic energy.',xa:'الطاقة الحركية تزيد بزيادة الكتلة والسرعة.'},
+{t:'Potential energy',q:'The same ball is placed at L, M, N and O. Where does it have the MOST gravitational potential energy?',a:'أين تكون طاقة الوضع الجاذبية أكبر؟',f:stairs,o:['L','M','N','O'],x:'L is the highest. Higher position → more gravitational potential energy.',xa:'كلما زاد الارتفاع زادت طاقة الوضع.'},
+{t:'Potential energy',q:'A stretched rubber band stores…',a:'الشريط المطاطي المشدود يخزّن…',o:['elastic potential energy','kinetic energy only','sound energy','no energy'],x:'Stretched or compressed objects store elastic potential energy.',xa:'طاقة الوضع المرونية'},
+{t:'Rock layers',q:'These rock layers were never disturbed. Which layer is the YOUNGEST?',a:'الطبقات لم تتغير. أي طبقة هي الأحدث؟',f:()=>layers(false),o:['D (top)','A (bottom)','B','C'],x:'Superposition: in undisturbed layers, the top layer is the youngest.',xa:'قانون التراكب: الطبقة العليا هي الأحدث.'},
+{t:'Rock layers',q:'Rock M cuts across layers J, K and L. What do we know about M?',a:'الصخر M يقطع الطبقات. ماذا نستنتج؟',f:()=>layers(true),o:['M is younger than J, K and L','M is older than J, K and L','M is the same age as J','We cannot know anything'],x:'Cross-cutting relationships: a rock that cuts across layers is younger than them.',xa:'العلاقات القاطعة: الصخر القاطع أحدث من الطبقات.'}
+];
+
+const L='ABCD';let order=[],i=0,score=0,wrong=[],student='';
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const show=id=>['start','quiz','result'].forEach(s=>$(s).classList.toggle('hide',s!==id));
+$('flaskBig').innerHTML=flask('wave');
+
+function render(){
+  const q=order[i];
+  $('cnt').textContent=`${i+1} / ${order.length}`;$('prog').style.width=(i/order.length*100)+'%';$('pts').textContent='⭐ '+score;
+  $('topic').textContent=q.t;$('qt').textContent=q.q;
+  if(q.f){$('fig').innerHTML=q.f();$('fig').classList.remove('hide')}else $('fig').classList.add('hide');
+  q.mix=shuffle(q.o.map((txt,k)=>({txt,ok:k===0})));
+  $('opts').innerHTML=q.mix.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${esc(o.txt)}</span></button>`).join('');
+  $('fb').classList.add('hide');$('next').classList.add('hide');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function pick(k){
+  const q=order[i],btns=[...$('opts').children];
+  btns.forEach((b,n)=>{b.disabled=true;if(q.mix[n].ok)b.classList.add('right')});
+  const ok=q.mix[k].ok;
+  if(ok)score++;else{btns[k].classList.add('wrong');wrong.push(q)}
+  $('pts').textContent='⭐ '+score;
+  $('flaskSm').innerHTML=flask(ok?'happy':'sad');
+  $('fbt').textContent=ok?['Great job!','Excellent!','You got it!','Super scientist!'][i%4]:'Not quite — keep going!';
+  $('fbt').style.color=ok?'var(--ok)':'var(--cor)';
+  $('fbx').textContent=q.x;
+  $('fb').classList.remove('hide');
+  $('next').textContent=i===order.length-1?'See my result 🏆':'Next question →';
+  $('next').classList.remove('hide');$('next').focus({preventScroll:true});
+  $('fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function finish(){
+  show('result');$('prog').style.width='100%';
+  const n=order.length,p=Math.round(score/n*100);
+  $('flaskRes').innerHTML=flask(p>=50?'wave':'sad');
+  $('rName').textContent=student;
+  $('rScore').textContent=`${score} / ${n}`;
+  $('rStars').textContent='★'.repeat(Math.round(p/20))+'☆'.repeat(5-Math.round(p/20));
+  const m=p>=90?['Amazing! You are ready for the exam.','ممتاز! أنت جاهز للامتحان']:p>=70?['Very good! Review the questions below.','جيد جداً! راجع الأسئلة بالأسفل']:p>=50?['Good try! Practice once more.','محاولة جيدة! تدرّب مرة أخرى']:['Keep practicing — you can do it!','استمر في التدريب، أنت تستطيع!'];
+  $('rMsg').textContent=m[0];
+  let best=score;try{const key='g8rev:'+student;best=Math.max(score,+sessionStorage.getItem(key)||0);sessionStorage.setItem(key,best)}catch(e){}
+  $('best').textContent=`Class ${$('sec').value} · Best score this session: ${best} / ${n}`;
+  $('rv').innerHTML=wrong.length?`<h3>Review your mistakes</h3><ul>${wrong.map(q=>`<li>${esc(q.q)}<br><small>✔ ${esc(q.o[0])}</small></li>`).join('')}</ul>`:'<h3 style="text-align:center">No mistakes. Perfect score! 🎉</h3>';
+}
+function begin(){order=shuffle(Q);i=0;score=0;wrong=[];show('quiz');render()}
+
+$('f').addEventListener('submit',e=>{e.preventDefault();student=$('nm').value.trim()||'Scientist';begin()});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)pick(+b.dataset.k)});
+$('next').addEventListener('click',()=>{i++;i<order.length?render():finish()});
+$('again').addEventListener('click',begin);
+$('home').addEventListener('click',()=>{$('nm').value='';show('start');$('nm').focus()});
+}
+</script>
+</body>
+</html>
