@@ -176,7 +176,7 @@ ${[['L',80,30],['M',140,70],['N',220,110],['O',300,150]].map(([n,x,y])=>`<circle
 <text x="300" y="214" text-anchor="middle">ground</text></svg>`;
 const layers=(dike)=>{const cols=['#e9b872','#c98b4a','#a3c4e0','#d9d2c3'],names=dike?['L','K','J']:['D','C','B','A'];
   const n=names.length,h=160/n;let s='';names.forEach((nm,i)=>{s+=`<rect x="40" y="${20+i*h}" width="280" height="${h}" fill="${cols[i]}" stroke="#121a33" stroke-width="1.5"/><text x="60" y="${20+i*h+h/2+5}" style="fill:#121a33">${nm}</text>`});
-  if(dike)s+=`<path d="M200 73L230 73L250 180L220 180z" fill="#7a4fbf" stroke="#121a33" stroke-width="1.5"/><text x="232" y="150" style="fill:#fff">M</text>`;
+  if(dike)s+=`<path d="M200 73L230 73L250 180L220 180z" fill="#7a4fbf" stroke="#121a33" stroke-width="1.5"/><text x="229" y="150" text-anchor="middle" style="fill:#fff">M</text>`;
   return `<svg viewBox="0 0 360 200">${s}</svg>`};
 const keTable=`<table><tr><th>Vehicle</th><th>Mass</th><th>Speed</th></tr>
 <tr><td>P · parked car</td><td class="n">1500 kg</td><td class="n">0 km/h</td></tr>
@@ -206,7 +206,7 @@ const Q=[
 {t:'Potential energy',q:'The same ball is placed at L, M, N and O. Where does it have the MOST gravitational potential energy?',a:'أين تكون طاقة الوضع الجاذبية أكبر؟',f:stairs,o:['L','M','N','O'],x:'L is the highest. Higher position → more gravitational potential energy.',xa:'كلما زاد الارتفاع زادت طاقة الوضع.'},
 {t:'Potential energy',q:'A stretched rubber band stores…',a:'الشريط المطاطي المشدود يخزّن…',o:['elastic potential energy','kinetic energy only','sound energy','no energy'],x:'Stretched or compressed objects store elastic potential energy.',xa:'طاقة الوضع المرونية'},
 {t:'Rock layers',q:'These rock layers were never disturbed. Which layer is the YOUNGEST?',a:'الطبقات لم تتغير. أي طبقة هي الأحدث؟',f:()=>layers(false),o:['D (top)','A (bottom)','B','C'],x:'Superposition: in undisturbed layers, the top layer is the youngest.',xa:'قانون التراكب: الطبقة العليا هي الأحدث.'},
-{t:'Rock layers',q:'Rock M cuts across layers J, K and L. What do we know about M?',a:'الصخر M يقطع الطبقات. ماذا نستنتج؟',f:()=>layers(true),o:['M is younger than J, K and L','M is older than J, K and L','M is the same age as J','We cannot know anything'],x:'Cross-cutting relationships: a rock that cuts across layers is younger than them.',xa:'العلاقات القاطعة: الصخر القاطع أحدث من الطبقات.'}
+{t:'Rock layers',q:'Rock M cuts across layers J and K, but not layer L. What do we know about M?',a:'',f:()=>layers(true),o:['M is younger than J and K','M is older than J and K','M is younger than L','M is the same age as J'],x:'Cross-cutting relationships: M cuts across J and K, so M is younger than them. L lies on top of M, so L is the youngest layer.',xa:''}
 ];
 
 const L='ABCD';let order=[],i=0,score=0,wrong=[],student='';
